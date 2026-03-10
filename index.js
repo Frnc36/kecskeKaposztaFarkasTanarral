@@ -6,10 +6,27 @@ const FARKAS = "kepek/farkas.png";
 const BALLISTA = [KECSKE];
 const CSONAKLISTA = [FARKAS];
 const JOBBLISTA = [KAPOSZTA];
+let irany = true; //true -> csonak bal oldalon van, false -> csonak jobb oldalon van,
 /* megfogom a HTML DOM elemeket */
 const BALPARTELEM = document.querySelector("#bal p");
 const JOBBPARTELEM = document.querySelector("#jobb p");
 const CSONAKELEM = document.querySelector("#csonak");
+const BALRAGOMB = document.querySelector(".balra") 
+const JOBBRAGOMB = document.querySelector(".jobbra") 
+
+
+BALRAGOMB.addEventListener("click", function () {
+    irany = true
+    CSONAKELEM.style.backgroundPosition = "left"
+    CSONAKELEM.style.justifyContent="left"
+})
+
+JOBBRAGOMB.addEventListener("click", function () {
+    irany = false
+    CSONAKELEM.style.backgroundPosition = "right"
+    CSONAKELEM.style.justifyContent="right"
+})
+
 /* consol-ra kilehetne írni, ellenörzésként */
 
 function megjelenit(lista = [], szuloElem = "", hely = "") {
@@ -45,8 +62,13 @@ function esemenyKezelok() {
           BALLISTA.splice(i, "1"); /* törli a ballistávól az i-dik poziról 1db elemet*/
           break;
           case "cs":
-          JOBBLISTA.push(CSONAKLISTA[i]);
-          CSONAKLISTA.splice(i, "1"); 
+            if (irany) {
+                BALLISTA.push(CSONAKLISTA[i]);
+                CSONAKLISTA.splice(i, "1"); 
+            }else{
+                JOBBLISTA.push(CSONAKLISTA[i]);
+                CSONAKLISTA.splice(i, "1"); 
+            }
           break;
           case "j":
           CSONAKLISTA.push(JOBBLISTA[i]);
@@ -59,4 +81,8 @@ function esemenyKezelok() {
       init();
     });
   }
+}
+
+function ellenorzes() {
+    /* switch-ben az elágazásoknál meghíni hogy be tudjuk e tenni */
 }
